@@ -12,7 +12,26 @@ human's ideas are good) and not five (the follow-through is not).
 import os
 from pathlib import Path
 
-REVIEW_LINE = "Says 'gas' to ten plans before breakfast, cancels five by lunch, and asks why the other five aren't done yet. ★★★☆☆"
+RATING = 3
+REVIEW_TEXT = (
+    "Says 'gas' to ten plans before breakfast, cancels five by lunch, "
+    "and asks why the other five aren't done yet."
+)
+
+
+def star_rating(rating: int) -> str:
+    """Render a 0-5 rating as filled and empty stars, e.g. 3 -> ★★★☆☆.
+
+    Building the stars from the numeric rating keeps the two in sync:
+    the joke's rating is chosen once, in RATING, and can never drift
+    apart from the stars the judge actually sees.
+    """
+    if not 0 <= rating <= 5:
+        raise ValueError(f"rating must be between 0 and 5, got {rating}")
+    return "★" * rating + "☆" * (5 - rating)
+
+
+REVIEW_LINE = f"{REVIEW_TEXT} {star_rating(RATING)}"
 
 MIN_LENGTH = 1
 MAX_LENGTH = 140
